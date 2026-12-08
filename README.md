@@ -12,6 +12,8 @@ This is a work in progress. Auth and profiles talk to Supabase, but recipes do n
 - The post screen (`lib/pages/post.dart`) validates the form and shows a confirmation, but does not save the recipe anywhere.
 - The favorites screen (`lib/pages/favorites.dart`) is a placeholder.
 
+`database_setup.sql` already defines `recipes` and `favorites` tables with row level security for when the app is connected. The plan is in [docs/PRD-recipes-backend.md](docs/PRD-recipes-backend.md).
+
 ## Features
 
 - Email/password sign up, login, and password reset through Supabase Auth, with an auth gate that routes signed-in users to the home screen (`lib/auth/`)
@@ -63,7 +65,14 @@ npm run dev
 
 ### Tests
 
-`integration_test/simple_test.dart` is left over from the `flutter_rust_bridge` template and expects a Rust greeting that the app no longer shows, so it does not pass against the current app. CI only checks the web site.
+```sh
+flutter analyze --no-fatal-infos
+flutter test
+```
+
+Unit tests in `test/` cover the recipe and profile models, `RecipeService`, and `RecipeCard`. CI runs these, the web site lint and build, and `cargo check` for the Rust crate.
+
+`integration_test/simple_test.dart` is left over from the `flutter_rust_bridge` template and expects a Rust greeting that the app no longer shows, so it does not pass against the current app and CI does not run it.
 
 ## How it works
 
@@ -81,12 +90,14 @@ rust/               Experimental Rust crate (not used by the app yet)
 rust_builder/       Cargokit build glue for the Rust crate
 webapp/             Next.js landing, support, and privacy site
 database_setup.sql  Supabase schema, policies, and storage bucket
+docs/               Product requirement docs
+test/               Flutter unit and widget tests
 android/ ios/ web/ macos/ linux/ windows/   Flutter platform folders
 ```
 
 ## Contributing
 
-Issues and pull requests are welcome. Before opening a PR, run `flutter analyze` for app changes and `npm run lint && npm run build` in `webapp/` for site changes.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the checks to run before opening a PR.
 
 ## License
 
