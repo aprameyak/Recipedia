@@ -25,7 +25,7 @@ class ScrollableFrostedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    print('Screen Width: ${size.width}, Screen Height: ${size.height}');
+    debugPrint('Screen Width: ${size.width}, Screen Height: ${size.height}');
 
     return Center(
       child: Stack(
@@ -315,7 +315,7 @@ class _BackgroundRNGState extends State<_BackgroundRNG> {
     //Loads the image url BEFORE the build()
     //Goes constructor, createState(), initState(), build()
     _imageUrlFuture = fetchRandomImageUrl('food');
-    print("Background image url loaded");
+    debugPrint("Background image url loaded");
   }
 
   Future<String> fetchRandomImageUrl(String query) async {
@@ -337,13 +337,13 @@ class _BackgroundRNGState extends State<_BackgroundRNG> {
         final List photos = json['photos'];
         if (photos.isNotEmpty) {
           final randomPhoto = photos[Random().nextInt(photos.length)];
-          print('Pexels API response: ${response.statusCode}');
+          debugPrint('Pexels API response: ${response.statusCode}');
           return randomPhoto['src']['original'];
         }
       }
-      print('Pexels API error: ${response.statusCode}');
+      debugPrint('Pexels API error: ${response.statusCode}');
     } catch (e) {
-      print('Error fetching from Pexels: $e');
+      debugPrint('Error fetching from Pexels: $e');
     }
     
     // Fallback to Unsplash image
