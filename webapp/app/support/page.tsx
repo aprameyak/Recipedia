@@ -1,5 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Support - Recipedia',
+  description: 'Answers to common questions about Recipedia accounts, recipes, and privacy.',
+};
 
 export default function Support() {
   const faqs = [
