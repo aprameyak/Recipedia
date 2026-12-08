@@ -56,4 +56,5 @@ linux/.dart_tool/
 .DS_Store
 
 #mongodb connection string
-**.envtarget/
+**.env
+target/
