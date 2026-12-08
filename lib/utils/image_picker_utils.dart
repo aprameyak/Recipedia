@@ -13,12 +13,6 @@ class ImagePickerUtils {
     return status.isGranted;
   }
 
-  // Request storage permission
-  static Future<bool> requestStoragePermission() async {
-    final status = await Permission.storage.request();
-    return status.isGranted;
-  }
-
   // Pick image from camera
   static Future<File?> pickImageFromCamera() async {
     try {
@@ -47,11 +41,6 @@ class ImagePickerUtils {
   // Pick image from gallery
   static Future<File?> pickImageFromGallery() async {
     try {
-      final hasPermission = await requestStoragePermission();
-      if (!hasPermission) {
-        throw Exception('Storage permission denied');
-      }
-
       final XFile? image = await _picker.pickImage(
         source: ImageSource.gallery,
         maxWidth: 1024,
