@@ -5,16 +5,23 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: flutter_rust_bridge
   - package-ecosystem: npm
     directory: /webapp
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: cargo
     directory: /rust
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: flutter_rust_bridge
   - package-ecosystem: github-actions
     directory: /
     schedule:
