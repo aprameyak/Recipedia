@@ -66,7 +66,7 @@ class ScrollableFrostedCard extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Container(
+                    SizedBox(
                       width: 850,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -107,7 +107,7 @@ class ScrollableFrostedCard extends StatelessWidget {
 
                     //EXPLORE BY CATEGORY
                     //SHOULD DIRECT USERS TO THE SEARCH WITH FILTER ALREADY ENABLED
-                    Container(
+                    SizedBox(
                       width: 650,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
