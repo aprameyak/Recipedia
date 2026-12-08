@@ -39,7 +39,7 @@ class ImagePickerUtils {
       }
       return null;
     } catch (e) {
-      print('Error picking image from camera: $e');
+      debugPrint('Error picking image from camera: $e');
       return null;
     }
   }
@@ -64,7 +64,7 @@ class ImagePickerUtils {
       }
       return null;
     } catch (e) {
-      print('Error picking image from gallery: $e');
+      debugPrint('Error picking image from gallery: $e');
       return null;
     }
   }
@@ -97,7 +97,7 @@ class ImagePickerUtils {
       }
       return null;
     } catch (e) {
-      print('Error cropping image: $e');
+      debugPrint('Error cropping image: $e');
       return null;
     }
   }
