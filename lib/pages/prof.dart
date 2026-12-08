@@ -14,7 +14,7 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  bool _isLoading = false;
+  final bool _isLoading = false;
   User? get _currentUser => Supabase.instance.client.auth.currentUser;
   
   final ProfileService _profileService = ProfileService();
