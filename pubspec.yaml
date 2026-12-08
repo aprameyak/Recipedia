@@ -45,7 +45,7 @@ dependencies:
   google_fonts: ^6.3.3
   
   # Image handling dependencies
-  image_picker: ^1.0.7
+  image_picker: ^1.2.4
   image_cropper: ^12.2.1
   file_picker: ^8.0.0+1
   path_provider: ^2.1.2
