@@ -105,6 +105,49 @@ class Recipe {
     );
   }
 
+  Map<String, dynamic> toRow() {
+    return {
+      'author_id': authorId,
+      'title': title,
+      'description': description,
+      'images': images,
+      'ingredients': ingredients,
+      'instructions': instructions,
+      'prep_time': prepTime,
+      'cook_time': cookTime,
+      'servings': servings,
+      'difficulty': difficulty,
+      'categories': categories,
+      'tags': tags,
+      'is_published': isPublished,
+    };
+  }
+
+  factory Recipe.fromRow(Map<String, dynamic> row) {
+    final author = row['profiles'] as Map<String, dynamic>?;
+    final now = DateTime.now().toIso8601String();
+    return Recipe(
+      id: row['id']?.toString() ?? '',
+      title: row['title'] ?? '',
+      description: row['description'] ?? '',
+      authorId: row['author_id']?.toString() ?? '',
+      authorName: author?['display_name'] ?? '',
+      authorAvatar: author?['profile_image_url'] ?? '',
+      images: List<String>.from(row['images'] ?? []),
+      ingredients: List<String>.from(row['ingredients'] ?? []),
+      instructions: List<String>.from(row['instructions'] ?? []),
+      prepTime: row['prep_time']?.toInt() ?? 0,
+      cookTime: row['cook_time']?.toInt() ?? 0,
+      servings: row['servings']?.toInt() ?? 1,
+      difficulty: row['difficulty'] ?? 'Medium',
+      categories: List<String>.from(row['categories'] ?? []),
+      tags: List<String>.from(row['tags'] ?? []),
+      createdAt: DateTime.parse(row['created_at'] ?? now),
+      updatedAt: DateTime.parse(row['updated_at'] ?? now),
+      isPublished: row['is_published'] ?? true,
+    );
+  }
+
   Recipe copyWith({
     String? id,
     String? title,
