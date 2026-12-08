@@ -35,6 +35,7 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
+      - run: flutter build web
 
   rust:
     runs-on: ubuntu-latest
