@@ -102,11 +102,23 @@ class ImagePickerUtils {
     }
   }
 
-  // Show image source picker dialog
-  static Future<File?> showImageSourceDialog(BuildContext context) async {
+  static Future<File?> showImageSourceDialog(
+    BuildContext context, {
+    Future<File?> Function() pickFromCamera = pickImageFromCamera,
+    Future<File?> Function() pickFromGallery = pickImageFromGallery,
+    Future<File?> Function(File) crop = cropImage,
+  }) async {
     return showDialog<File?>(
       context: context,
-      builder: (BuildContext context) {
+      builder: (BuildContext dialogContext) {
+        Future<void> choose(Future<File?> Function() pick) async {
+          final image = await pick();
+          if (image == null) return;
+          final cropped = await crop(image);
+          if (!dialogContext.mounted) return;
+          Navigator.of(dialogContext).pop(cropped);
+        }
+
         return AlertDialog(
           title: const Text('Select Image Source'),
           content: Column(
@@ -115,26 +127,12 @@ class ImagePickerUtils {
               ListTile(
                 leading: const Icon(Icons.camera_alt),
                 title: const Text('Camera'),
-                onTap: () async {
-                  Navigator.of(context).pop();
-                  final image = await pickImageFromCamera();
-                  if (image != null) {
-                    final croppedImage = await cropImage(image);
-                    Navigator.of(context).pop(croppedImage);
-                  }
-                },
+                onTap: () => choose(pickFromCamera),
               ),
               ListTile(
                 leading: const Icon(Icons.photo_library),
                 title: const Text('Gallery'),
-                onTap: () async {
-                  Navigator.of(context).pop();
-                  final image = await pickImageFromGallery();
-                  if (image != null) {
-                    final croppedImage = await cropImage(image);
-                    Navigator.of(context).pop(croppedImage);
-                  }
-                },
+                onTap: () => choose(pickFromGallery),
               ),
             ],
           ),
