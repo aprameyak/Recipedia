@@ -39,7 +39,7 @@ class ScrollableFrostedCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.yellow.withOpacity(0.3),
+                  color: Colors.yellow.withValues(alpha: 0.3),
                   blurRadius: 60,
                   spreadRadius: 20,
                 ),
@@ -56,9 +56,9 @@ class ScrollableFrostedCard extends StatelessWidget {
                 width: double.infinity,
                 constraints: const BoxConstraints(maxHeight: 650),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.white.withOpacity(0.3)),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -372,7 +372,7 @@ class _BackgroundRNGState extends State<_BackgroundRNG> {
                 image: NetworkImage(imageUrl),
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
-                  Colors.black.withOpacity(0.3),
+                  Colors.black.withValues(alpha: 0.3),
                   BlendMode.darken,
                 ),
               ),
