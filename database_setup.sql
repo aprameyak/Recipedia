@@ -105,7 +105,6 @@ CREATE INDEX IF NOT EXISTS idx_profiles_created_at ON profiles(created_at);
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON public.profiles TO anon, authenticated;
 
--- Recipes
 CREATE TABLE IF NOT EXISTS recipes (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     author_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
@@ -148,7 +147,6 @@ CREATE INDEX IF NOT EXISTS idx_recipes_created_at ON recipes(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_recipes_categories ON recipes USING GIN (categories);
 CREATE INDEX IF NOT EXISTS idx_recipes_tags ON recipes USING GIN (tags);
 
--- Favorites
 CREATE TABLE IF NOT EXISTS favorites (
     user_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
     recipe_id UUID NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
