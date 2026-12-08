@@ -77,8 +77,8 @@ class _HomePageState extends State<HomePage> {
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        AppTheme.primaryColor.withOpacity(0.1),
-                        AppTheme.accentColor.withOpacity(0.05),
+                        AppTheme.primaryColor.withValues(alpha: 0.1),
+                        AppTheme.accentColor.withValues(alpha: 0.05),
                       ],
                     ),
                   ),
@@ -174,7 +174,7 @@ class _HomePageState extends State<HomePage> {
                 Text(
                   'Ready to cook something delicious today?',
                   style: AppTheme.bodyText.copyWith(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                 ),
               ],
@@ -183,7 +183,7 @@ class _HomePageState extends State<HomePage> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
@@ -275,7 +275,7 @@ class _HomePageState extends State<HomePage> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
