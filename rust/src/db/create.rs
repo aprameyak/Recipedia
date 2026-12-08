@@ -1,8 +1,7 @@
 use crate::sup::*;
-use mongodb::{Collection, bson::doc};
 
 #[flutter_rust_bridge::frb]
-pub fn new_post(uid: String, recipe: String, cap: String, image: String) {
+pub fn new_post(_uid: String, _recipe: String, _cap: String, _image: String) {
     // TODO: Implement post creation logic
 }
 
