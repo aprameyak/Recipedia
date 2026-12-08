@@ -72,8 +72,6 @@ flutter test
 
 Unit tests in `test/` cover the recipe and profile models, `RecipeService`, and `RecipeCard`. CI runs these, the web site lint and build, and `cargo check` for the Rust crate.
 
-`integration_test/simple_test.dart` is left over from the `flutter_rust_bridge` template and expects a Rust greeting that the app no longer shows, so it does not pass against the current app and CI does not run it.
-
 ## How it works
 
 - `lib/main.dart` loads the `.env` asset, initializes Supabase, and shows `AuthGate` (`lib/auth/gate.dart`), which listens to Supabase auth state and shows either the login page or the home page.
