@@ -1,5 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy - Recipedia',
+  description: 'How Recipedia collects, uses, and protects your information.',
+};
 
 export default function Privacy() {
   return (
