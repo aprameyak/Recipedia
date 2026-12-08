@@ -3,7 +3,7 @@ import '../theme/app_theme.dart';
 import '../services/recipe_service.dart';
 import '../models/recipe.dart';
 import '../widgets/recipe_card.dart';
-import 'fullPost.dart';
+import 'full_post.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
