@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import '../models/recipe.dart';
 
 class RecipeService {
@@ -257,14 +258,14 @@ class RecipeService {
   static Future<void> likeRecipe(String recipeId) async {
     await Future.delayed(const Duration(milliseconds: 200));
     // In a real app, this would update the database
-    print('Recipe $recipeId liked');
+    debugPrint('Recipe $recipeId liked');
   }
 
   // Rate a recipe
   static Future<void> rateRecipe(String recipeId, double rating) async {
     await Future.delayed(const Duration(milliseconds: 300));
     // In a real app, this would update the database
-    print('Recipe $recipeId rated with $rating stars');
+    debugPrint('Recipe $recipeId rated with $rating stars');
   }
 
   // Create a new recipe
