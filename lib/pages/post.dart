@@ -48,7 +48,7 @@ class _PostPageState extends State<PostPage> {
       //   'caption': _captionController.text,
       // };
       if (userID == null) {
-        print("Not logged in");
+        debugPrint("Not logged in");
       }
       // add backend here
 
