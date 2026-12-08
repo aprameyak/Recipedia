@@ -111,7 +111,7 @@ class _ProfileEditPageState extends State<ProfileEditPage> {
 
       if (updatedProfile != null) {
         _showSnackBar('Profile updated successfully!');
-        Navigator.pop(context, updatedProfile);
+        if (mounted) Navigator.pop(context, updatedProfile);
       } else {
         _showSnackBar('Failed to update profile');
       }
