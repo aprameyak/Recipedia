@@ -12,7 +12,7 @@ void main() async {
     await dotenv.load(fileName: "assets/backend/credentials/.env");
   } catch (e) {
     // Proceed without local .env in dev/CI
-    print('Could not load .env file: $e');
+    debugPrint('Could not load .env file: $e');
   }
   await Supabase.initialize(
     url: 'https://egdumlkkfxknccmvgzxo.supabase.co',
