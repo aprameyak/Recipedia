@@ -42,7 +42,7 @@ dependencies:
   rust_lib_chef_social:
     path: rust_builder
   flutter_rust_bridge: 2.10.0
-  google_fonts: ^6.2.1
+  google_fonts: ^6.3.3
   
   # Image handling dependencies
   image_picker: ^1.0.7
