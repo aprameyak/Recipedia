@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:recipedia/widgets/main_scaffold_with_bottom_navbar.dart';
 import 'package:recipedia/auth/auth.dart';
 
@@ -35,7 +34,6 @@ class _PostPageState extends State<PostPage> {
 
   void _submitForm() {
     if (_formKey.currentState?.validate() ?? false) {
-      final now = DateTime.now().toUtc();
       // final formattedTime = DateFormat("yyyy-MM-ddTHH:mm:ss'Z'").format(now);
 
       // Construct the payload for backend submission
