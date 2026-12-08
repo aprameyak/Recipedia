@@ -104,4 +104,3 @@ CREATE INDEX IF NOT EXISTS idx_profiles_created_at ON profiles(created_at);
 -- Grant necessary permissions
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON public.profiles TO anon, authenticated;
-GRANT ALL ON public.profiles_id_seq TO anon, authenticated;
