@@ -22,3 +22,15 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: mkdir -p assets/backend/credentials && touch assets/backend/credentials/.env
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
