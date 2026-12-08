@@ -1,6 +1,6 @@
 use crate::sup::*;
 use chrono::Utc;
-use mongodb::{Client, Collection, bson::{doc, to_bson}};
+use mongodb::{Collection, bson::{doc, to_bson}};
 impl User {
     pub fn new(
         user_id: String,
