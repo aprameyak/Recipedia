@@ -150,7 +150,7 @@ class _SearchPageState extends State<SearchPage> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -273,7 +273,7 @@ class _SearchPageState extends State<SearchPage> {
               selected: isSelected,
               onSelected: (selected) => _filterByDifficulty(difficulty),
               backgroundColor: AppTheme.surfaceColor,
-              selectedColor: AppTheme.primaryColor.withOpacity(0.2),
+              selectedColor: AppTheme.primaryColor.withValues(alpha: 0.2),
               labelStyle: AppTheme.bodyTextSmall.copyWith(
                 color: isSelected ? AppTheme.primaryColor : AppTheme.textPrimary,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
@@ -299,7 +299,7 @@ class _SearchPageState extends State<SearchPage> {
               selected: isSelected,
               onSelected: (selected) => _filterByTime(timeFilter),
               backgroundColor: AppTheme.surfaceColor,
-              selectedColor: AppTheme.primaryColor.withOpacity(0.2),
+              selectedColor: AppTheme.primaryColor.withValues(alpha: 0.2),
               labelStyle: AppTheme.bodyTextSmall.copyWith(
                 color: isSelected ? AppTheme.primaryColor : AppTheme.textPrimary,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
