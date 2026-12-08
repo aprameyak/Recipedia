@@ -28,7 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  settings_ui: ^2.0.2
+  settings_ui: ^4.0.2
   flutter:
     sdk: flutter
   intl: ^0.20.2
