@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:path/path.dart' as path;
 import '../models/user_profile.dart';
@@ -20,7 +21,7 @@ class ProfileService {
 
       return UserProfile.fromJson(response);
     } catch (e) {
-      print('Error getting user profile: $e');
+      debugPrint('Error getting user profile: $e');
       return null;
     }
   }
@@ -39,7 +40,7 @@ class ProfileService {
 
       return UserProfile.fromJson(response);
     } catch (e) {
-      print('Error creating/updating profile: $e');
+      debugPrint('Error creating/updating profile: $e');
       return null;
     }
   }
@@ -73,7 +74,7 @@ class ProfileService {
 
       return UserProfile.fromJson(response);
     } catch (e) {
-      print('Error updating profile: $e');
+      debugPrint('Error updating profile: $e');
       return null;
     }
   }
@@ -109,7 +110,7 @@ class ProfileService {
 
       return imageUrl;
     } catch (e) {
-      print('Error uploading profile image: $e');
+      debugPrint('Error uploading profile image: $e');
       return null;
     }
   }
@@ -144,7 +145,7 @@ class ProfileService {
 
       return true;
     } catch (e) {
-      print('Error deleting profile image: $e');
+      debugPrint('Error deleting profile image: $e');
       return false;
     }
   }
@@ -160,7 +161,7 @@ class ProfileService {
 
       return UserProfile.fromJson(response);
     } catch (e) {
-      print('Error getting user profile: $e');
+      debugPrint('Error getting user profile: $e');
       return null;
     }
   }
@@ -176,7 +177,7 @@ class ProfileService {
 
       return response.map((json) => UserProfile.fromJson(json)).toList();
     } catch (e) {
-      print('Error searching users: $e');
+      debugPrint('Error searching users: $e');
       return [];
     }
   }
